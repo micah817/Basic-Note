@@ -1,4 +1,5 @@
 import {
+  DEFAULT_FONT_SIZE,
   MAX_FONT_SIZE,
   MIN_FONT_SIZE,
   Note,
@@ -6,7 +7,8 @@ import {
 } from './types';
 
 const NOTES_STORAGE_KEY = 'clearnote_notes_v1';
-const SETTINGS_STORAGE_KEY = 'clearnote_settings_v1';
+const SETTINGS_STORAGE_KEY = 'clearnote_settings_v2';
+const LEGACY_SETTINGS_STORAGE_KEY = 'clearnote_settings_v1';
 
 function createInitialNotes(): Note[] {
   const now = Date.now();
@@ -15,7 +17,7 @@ function createInitialNotes(): Note[] {
       id: 'welcome-note',
       title: 'Welcome to ClearNote',
       content:
-        'Everything here saves right on your device — no account needed.\n\nTo enlarge text:\n• Tap A+ or A− anytime while reading or writing.\n• Open the Text Size slider for presets up to 44px.\n• On Android, pinch with two fingers inside any note to zoom text smoothly.\n\nTip: Tap the book icon when you just want to read without the keyboard popping up.',
+        'Everything here saves right on your device — no account needed.\n\nTo resize text:\n• Tap A+ or A− anytime while reading or writing.\n• Open the Text Size slider for presets up to 88px.\n• On Android, pinch with two fingers inside any note to zoom text smoothly.\n\nTip: Tap the book icon when you just want to read without the keyboard popping up.',
       tint: 'sage',
       pinned: true,
       deletedAt: null,
@@ -85,10 +87,23 @@ export function saveNotes(notes: Note[]): void {
 }
 
 export function loadSettings(): ReaderSettings {
+  let inheritedTheme: 'light' | 'dark' = getInitialTheme();
+  try {
+    const legacyRaw = window.localStorage.getItem(LEGACY_SETTINGS_STORAGE_KEY);
+    if (legacyRaw) {
+      const legacy = JSON.parse(legacyRaw);
+      if (legacy.theme === 'dark' || legacy.theme === 'light') {
+        inheritedTheme = legacy.theme;
+      }
+    }
+  } catch {
+    // Ignore legacy read errors
+  }
+
   const fallback: ReaderSettings = {
-    fontSize: 20,
+    fontSize: DEFAULT_FONT_SIZE,
     lineSpacing: 'normal',
-    theme: getInitialTheme(),
+    theme: inheritedTheme,
   };
   try {
     const raw = window.localStorage.getItem(SETTINGS_STORAGE_KEY);

@@ -66,7 +66,7 @@ export function NoteEditor({
   const tintMeta = getTintMeta(note.tint);
   const { fontSize, lineSpacing } = settings;
   const lineHeight = LINE_SPACING_MAP[lineSpacing];
-  const titleFontSize = Math.round(Math.min(54, Math.max(20, fontSize * 1.28)));
+  const titleFontSize = Math.round(Math.min(104, Math.max(24, fontSize * 1.2)));
   const wordCount = countWords(note.content);
 
   // Reset read mode when switching notes

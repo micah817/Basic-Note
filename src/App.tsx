@@ -585,7 +585,7 @@ export default function App() {
               {filter === 'trash' ? 'Select a deleted note' : 'Select or create a note'}
             </p>
             <p className="mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">
-              Your notes stay saved locally on this device. Adjust text size anytime from 14px up to 48px.
+              Your notes stay saved locally on this device. Adjust text size anytime from 16px up to 96px.
             </p>
             {filter !== 'trash' && (
               <button

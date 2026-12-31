@@ -21,22 +21,23 @@ export interface ReaderSettings {
   theme: 'light' | 'dark';
 }
 
-export const MIN_FONT_SIZE = 14;
-export const MAX_FONT_SIZE = 48;
-export const FONT_SIZE_STEP = 2;
+export const MIN_FONT_SIZE = 16;
+export const MAX_FONT_SIZE = 96;
+export const DEFAULT_FONT_SIZE = 36;
+export const FONT_SIZE_STEP = 4;
 
 export const FONT_SIZE_PRESETS: Array<{ label: string; size: number }> = [
-  { label: 'Small', size: 16 },
-  { label: 'Medium', size: 20 },
-  { label: 'Large', size: 26 },
-  { label: 'Huge', size: 34 },
-  { label: 'Max', size: 44 },
+  { label: 'Small', size: 24 },
+  { label: 'Medium', size: 36 },
+  { label: 'Large', size: 48 },
+  { label: 'Huge', size: 68 },
+  { label: 'Max', size: 88 },
 ];
 
 export const LINE_SPACING_MAP: Record<LineSpacing, number> = {
-  compact: 1.38,
-  normal: 1.6,
-  relaxed: 1.85,
+  compact: 1.32,
+  normal: 1.5,
+  relaxed: 1.75,
 };
 
 export const NOTE_TINTS: Array<{

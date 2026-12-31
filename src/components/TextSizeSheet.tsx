@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Minus, Moon, Plus, RotateCcw, Sun, X } from 'lucide-react';
 import {
+  DEFAULT_FONT_SIZE,
   FONT_SIZE_PRESETS,
   FONT_SIZE_STEP,
   LINE_SPACING_MAP,
@@ -48,7 +49,7 @@ export function TextSizeSheet({
   const canDecrease = fontSize > MIN_FONT_SIZE;
   const canIncrease = fontSize < MAX_FONT_SIZE;
 
-  const previewSize = Math.min(fontSize, 36);
+  const previewSize = Math.min(fontSize, 52);
 
   return (
     <div
@@ -114,10 +115,10 @@ export function TextSizeSheet({
                 <span className="text-sm font-semibold tabular-nums text-teal-700 dark:text-teal-300">
                   {fontSize}px
                 </span>
-                {fontSize !== 20 && (
+                {fontSize !== DEFAULT_FONT_SIZE && (
                   <button
                     type="button"
-                    onClick={() => onChangeFontSize(20)}
+                    onClick={() => onChangeFontSize(DEFAULT_FONT_SIZE)}
                     className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 rounded"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -171,7 +172,7 @@ export function TextSizeSheet({
             {/* Quick size presets */}
             <div className="mt-4 grid grid-cols-5 gap-1.5">
               {FONT_SIZE_PRESETS.map((preset) => {
-                const isActive = Math.abs(fontSize - preset.size) <= 1;
+                const isActive = Math.abs(fontSize - preset.size) <= 2;
                 return (
                   <button
                     key={preset.size}

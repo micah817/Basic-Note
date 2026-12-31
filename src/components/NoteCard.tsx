@@ -24,8 +24,8 @@ export function NoteCard({
   const snippet = note.content.replace(/\s+/g, ' ').trim();
 
   // Scale list preview proportionally while staying clean inside the card
-  const titleSize = Math.round(Math.min(22, Math.max(15, 13 + readerFontSize * 0.18)));
-  const snippetSize = Math.round(Math.min(18, Math.max(13, 10 + readerFontSize * 0.16)));
+  const titleSize = Math.round(Math.min(34, Math.max(18, 14 + readerFontSize * 0.25)));
+  const snippetSize = Math.round(Math.min(28, Math.max(15, 11 + readerFontSize * 0.22)));
 
   return (
     <div
