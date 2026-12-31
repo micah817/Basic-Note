@@ -1,0 +1,6 @@
+{
+  "name": "ClearNote",
+  "description": "A simple, offline-friendly notes app designed for Android and web with easily enlargeable text saved locally on your device.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
